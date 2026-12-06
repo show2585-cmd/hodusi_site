@@ -1345,6 +1345,12 @@ Error generating stack: `+l.message+`
   font-size: .78em !important;
   text-shadow: none !important;
   white-space: nowrap;
+  /* 위플랩 '닉네임과 채팅 한 줄' 설정은 이름칸을 8em 으로 자르고(…) flex 로 줄임 → 닉네임 전체를 보여 줌.
+     위플랩 기본 overflow:hidden 도 풀어서 이름칸 장식이 잘리지 않게 */
+  flex: none !important;
+  max-width: none !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 /* 위플랩은 이름 줄을 flex 로 두고 배지(.icon_badge)를 display:block 으로 그림.
    이름 줄을 block 으로 바꿨으므로 배지·플랫폼 아이콘을 닉네임과 같은 줄에 둠.
@@ -1666,7 +1672,7 @@ ${k}.subscribe, ${k}.FOLLOW_ITEM, ${k}.FOLLOW_ITEM_EFFECT {
   --dona-deco: var(--sub-deco);
 }`,Uu=/\.page_area\.chat \.chat_box\.(?:streamer|manager|subscribe|fan) \.inner_box\s*\{[^}]*\}\n?/g,Pe={viewerNick:!0,streamerNick:!0,alignViewer:"left",alignStreamer:"left",frame:!1,deco:!0,roleDistinct:!0,alertCard:!0,alertAnim:!0},tf=".page_area.chat .chat_area .chat_box.chat:not(.streamer)",nf=".page_area.chat .chat_area .chat_box.chat.streamer";function Hu(e){const t=[];e.viewerNick||t.push(`/* 시청자 닉네임 숨김 */
 ${tf} p.name .nick { display: none !important; }`),e.streamerNick||t.push(`/* 스트리머 닉네임 숨김 */
-${nf} p.name .nick { display: none !important; }`);const n=(r,i,l)=>{i!=="left"&&t.push(`/* ${l} 정렬 */
+${nf} p.name .nick { display: none !important; }`);const n=(r,i,l)=>{t.push(`/* ${l} 정렬 */
 ${r} { text-align: ${i} !important; }`)};return n(tf,e.alignViewer,"시청자 채팅"),n(nf,e.alignStreamer,"스트리머 채팅"),e.frame&&t.push(`/* 채팅창 뒷배경, 전체 프레임 */
 .page_area.chat .chat_wrap {
   box-sizing: border-box !important;
