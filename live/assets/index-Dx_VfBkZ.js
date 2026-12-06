@@ -1664,8 +1664,14 @@ ${k} .text_box .msg, ${k} .text_box .val {
   font-weight: normal !important;
   color: var(--dona-text) !important;
 }
-/* 치즈 금액 줄은 통째로 크게 */
-${k} .msg_box p.val { font-size: 1.55em !important; }
+/* 치즈 금액 줄은 통째로 크게.
+   위플랩 기본은 금액을 반투명 검정 알약(rgba(0,0,0,.5))에 넣으므로 카드에서는 배경을 지움 */
+${k} .msg_box p.val {
+  font-size: 1.55em !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
 /* 숫자: 크고 굵게, 흰 테두리 + 아래 그림자로 도장처럼 */
 ${k} .text_box .val b, ${k} .text_box .msg .val, ${k} .msg_box .val {
   color: var(--dona-accent) !important;
