@@ -37,7 +37,7 @@
       "@type": "Service",
       "name": "위플랩 채팅창 디자인 주문제작",
       "serviceType": "방송 채팅창 CSS 디자인",
-      "provider": { "@type": "Organization", "name": "호두시", "alternateName": ["아트머그", "artmug"], "url": "https://show2585-cmd.github.io/hodusi_site/", "logo": "https://show2585-cmd.github.io/hodusi_site/assets/logo.webp" },
+      "provider": { "@type": "Organization", "name": "호두시", "alternateName": ["아트머그", "artmug"], "url": "https://show2585-cmd.github.io/hodusi_site/", "logo": "https://show2585-cmd.github.io/hodusi_site/assets/logo.webp", "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://open.kakao.com/o/sBDzSd0i", "availableLanguage": "Korean" } },
       "areaServed": "KR",
       "description": "방송 분위기와 캐릭터에 맞춘 위플랩 채팅창을 디자인해, 위플랩에 붙여 넣기만 하면 되는 CSS로 드립니다. 치지직과 SOOP을 지원합니다.",
       "offers": { "@type": "Offer", "price": "50000", "priceCurrency": "KRW", "description": "기본 디자인 (추가 옵션 별도)" }
@@ -118,6 +118,12 @@
   .btn-amber { background: var(--amber); color: var(--ink); }
   .btn-amber:hover { background: #f5a51f; }
   .btn-block { width: 100%; }
+  /* 카카오톡 오픈채팅 문의 (카카오 노랑) */
+  .btn-kakao { background: #fee500; color: #191919; }
+  .btn-kakao:hover { background: #f5d900; }
+  .btn-kakao svg { width: 20px; height: 20px; flex: none; }
+  #out-card .btn-kakao { margin-top: 10px; }
+  footer a { color: var(--ink); font-weight: 700; }
 
   /* ---------- 위 막대 : 고른 구성의 합계가 늘 보임 ---------- */
   .top {
@@ -411,6 +417,7 @@
       <a href="#price">가격</a>
       <a href="#process">진행 순서</a>
       <a href="#notice">확인 사항</a>
+      <a href="https://open.kakao.com/o/sBDzSd0i" target="_blank" rel="noopener">오픈톡 문의</a>
     </nav>
     <div class="top-sum">
       <div class="sum"><small>지금 고른 구성</small><b id="navTotal" class="num-t">0원</b></div>
@@ -502,7 +509,7 @@
     <ol class="steps">
       <li><span class="n">1</span><b>구성 고르기</b><p>위에서 항목을 고르면 금액이 바로 나와요.</p></li>
       <li><span class="n">2</span><b>신청서 복사</b><p>아래 신청서를 채우고 「신청서 복사하기」를 눌러 주세요.</p></li>
-      <li><span class="n">3</span><b>연락하기</b><p>복사한 신청서를 붙여 넣어 보내 주시면 확인하고 답장드려요.</p></li>
+      <li><span class="n">3</span><b>연락하기</b><p>복사한 신청서를 <a href="https://open.kakao.com/o/sBDzSd0i" target="_blank" rel="noopener">카카오톡 오픈채팅</a>에 붙여 넣어 보내 주시면 확인하고 답장드려요.</p></li>
       <li><span class="n">4</span><b>시안 확인</b><p>말씀하신 분위기로 시안을 보내 드려요.</p></li>
       <li><span class="n">5</span><b>완성본 받기</b><p>위플랩에 붙여 넣는 CSS와 넣는 방법을 함께 드려요.</p></li>
     </ol>
@@ -549,7 +556,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>신청서</h2>
-      <p>빈칸을 채우고 「신청서 복사하기」를 누른 다음, 연락하실 때 붙여 넣어 주세요.</p>
+      <p>빈칸을 채우고 「신청서 복사하기」를 누른 다음, <a href="https://open.kakao.com/o/sBDzSd0i" target="_blank" rel="noopener">카카오톡 오픈채팅</a>에 붙여 넣어 주세요. 궁금한 점만 먼저 물어보셔도 돼요.</p>
     </div>
 
     <form class="order" id="form" novalidate>
@@ -621,9 +628,10 @@
 
       <div class="box wide" id="out-card">
         <h3><span class="n">4</span>신청서 확인</h3>
-        <p class="desc">위에서 고르고 적은 내용이 자동으로 정리돼요. 복사해서 연락하실 때 그대로 붙여 넣어 주세요.</p>
+        <p class="desc">위에서 고르고 적은 내용이 자동으로 정리돼요. 복사해서 오픈채팅에 그대로 붙여 넣어 주세요.</p>
         <pre class="form-out" id="out"></pre>
         <button type="submit" class="btn btn-block">신청서 복사하기</button>
+        <a class="btn btn-kakao btn-block" href="https://open.kakao.com/o/sBDzSd0i" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>카카오톡 오픈채팅으로 문의하기</a>
         <span class="order-hint">방송 닉네임, 연락 방법, 방송 플랫폼은 꼭 채워 주세요.</span>
       </div>
 
@@ -639,7 +647,7 @@
 <footer>
   <div class="wrap">
     <img src="assets/logo.webp" alt="호두시" width="640" height="427" loading="lazy">
-    <span>호두시 채팅창 디자인</span>
+    <span>호두시 채팅창 디자인 · 문의 <a href="https://open.kakao.com/o/sBDzSd0i" target="_blank" rel="noopener">카카오톡 오픈채팅</a></span>
   </div>
 </footer>
 
@@ -931,7 +939,7 @@
       const ta = Object.assign(document.createElement('textarea'), { value: text });
       document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
     }
-    toast('신청서를 복사했어요. 연락하실 때 붙여 넣어 주세요');
+    toast('신청서를 복사했어요. 오픈채팅에 붙여 넣어 보내 주세요');
   });
 
   render();
